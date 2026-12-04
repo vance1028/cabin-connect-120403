@@ -1,0 +1,115 @@
+{
+  "plans": [
+    {
+      "id": "P9",
+      "bookedBytes": 185,
+      "due": 5100
+    },
+    {
+      "id": "P10",
+      "bookedBytes": 80,
+      "due": 4900
+    }
+  ],
+  "leases": [
+    {
+      "device": "T1",
+      "mac": "02:00:00:00:00:11",
+      "address": "192.0.2.3",
+      "lease": "L1",
+      "from": 0,
+      "to": 2140
+    },
+    {
+      "device": "T2",
+      "mac": "02:00:00:00:00:12",
+      "address": "192.0.2.3",
+      "lease": "L2",
+      "from": 2140,
+      "to": 9000
+    },
+    {
+      "device": "T3",
+      "mac": "02:00:00:00:00:13",
+      "address": "192.0.2.4",
+      "lease": "L3",
+      "from": 0,
+      "to": 9000
+    }
+  ],
+  "paths": [
+    {
+      "id": "relay-a",
+      "mode": "connection-counters",
+      "bytesPerTick": 90
+    },
+    {
+      "id": "relay-b",
+      "mode": "piece-acks",
+      "bytesPerTick": 62
+    }
+  ],
+  "switches": [
+    {
+      "path": "relay-a",
+      "at": 2120,
+      "online": false
+    },
+    {
+      "path": "relay-b",
+      "at": 2140,
+      "online": true
+    },
+    {
+      "path": "relay-a",
+      "at": 4600,
+      "online": true
+    }
+  ],
+  "content": [
+    {
+      "id": "map-A",
+      "file": "assets/ground-map.txt"
+    }
+  ],
+  "traffic": [
+    {
+      "path": "relay-a",
+      "boot": "b1",
+      "connection": "c8",
+      "lease": "L1",
+      "plan": "P9",
+      "contentId": "map-A",
+      "cumulative": 27,
+      "overlap": [
+        20,
+        34
+      ],
+      "at": 1970
+    },
+    {
+      "path": "relay-b",
+      "boot": "b3",
+      "connection": "c1",
+      "lease": "L3",
+      "plan": "P9",
+      "contentId": "map-A",
+      "range": [
+        20,
+        39
+      ],
+      "terminalAck": true,
+      "at": 2300
+    },
+    {
+      "path": "relay-a",
+      "boot": "b1",
+      "connection": "c8",
+      "lease": "L1",
+      "plan": "P9",
+      "contentId": "map-A",
+      "cumulative": 34,
+      "at": 4650
+    }
+  ]
+}
