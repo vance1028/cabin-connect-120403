@@ -7,8 +7,12 @@
     "node": ">=22.14.0 <23"
   },
   "scripts": {
-    "build": "node --check scripts/catalog.mjs",
+    "build": "node --check scripts/catalog.mjs && node --check src/gateway.mjs && node --check src/domain.mjs && node --check origin/origin.mjs && node --check sim/phone.mjs && node --check scripts/rehearse.mjs",
     "inspect": "node scripts/catalog.mjs",
+    "start:origin": "node origin/origin.mjs",
+    "start:gateway": "node src/gateway.mjs",
+    "rehearse": "node scripts/rehearse.mjs",
+    "phone": "node sim/phone.mjs",
     "test": "node --test"
   }
 }
